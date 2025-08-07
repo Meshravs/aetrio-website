@@ -1,0 +1,98 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import './App.css';
+import logo from './assets/aetrio-logo.jpg'; // Place logo in /src/assets folder
+
+function App() {
+  return (
+    <Router>
+      <div className="min-h-screen font-sans text-gray-800">
+        <header className="bg-white shadow-md">
+          <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div className="flex items-center space-x-2">
+              <img src={logo} alt="Aetrio Logo" className="h-10 w-auto" />
+              <h1 className="text-2xl font-bold text-blue-600">Aetrio Technology Solutions</h1>
+            </div>
+            <nav className="space-x-4">
+              <Link to="/" className="hover:text-blue-600">Home</Link>
+              <Link to="/services" className="hover:text-blue-600">Services</Link>
+              <Link to="/about" className="hover:text-blue-600">About</Link>
+              <Link to="/contact" className="hover:text-blue-600">Contact</Link>
+            </nav>
+          </div>
+        </header>
+
+        <main className="max-w-7xl mx-auto px-4 py-12">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </main>
+
+        <footer className="bg-gray-100 py-4 text-center text-sm text-gray-500">
+          © {new Date().getFullYear()} Aetrio Technology Solutions. All rights reserved.
+        </footer>
+      </div>
+    </Router>
+  );
+}
+
+function Home() {
+  return (
+    <section className="text-center">
+      <h2 className="text-3xl font-semibold mb-4">Empowering Innovation with Cloud, AI & IoT</h2>
+      <p className="mb-6">We specialize in scalable cloud operations, DevOps, and secure hybrid architectures for modern businesses.</p>
+      <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b" alt="IT Services" className="rounded shadow-md mx-auto w-full max-w-3xl" />
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section>
+      <h2 className="text-2xl font-semibold mb-4">Our Services</h2>
+      <div className="grid md:grid-cols-2 gap-6">
+        <ServiceItem title="Cloud & Infrastructure Operations" img="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" />
+        <ServiceItem title="AI & Edge Computing" img="https://images.unsplash.com/photo-1603570421560-d2df70b7c91e" />
+        <ServiceItem title="DevOps & CI/CD Automation" img="https://images.unsplash.com/photo-1581090700227-1e8a1b2476cc" />
+        <ServiceItem title="Security & Vulnerability Management" img="https://images.unsplash.com/photo-1584433144859-1fc21b8e6a42" />
+        <ServiceItem title="ITSM Integration with ServiceNow" img="https://images.unsplash.com/photo-1614064641938-3bbee52942c4" />
+      </div>
+    </section>
+  );
+}
+
+function ServiceItem({ title, img }) {
+  return (
+    <div className="bg-white rounded-lg shadow-md p-4">
+      <img src={img} alt={title} className="h-40 w-full object-cover rounded mb-3" />
+      <h3 className="text-lg font-semibold">{title}</h3>
+    </div>
+  );
+}
+
+function About() {
+  return (
+    <section>
+      <h2 className="text-2xl font-semibold mb-4">About Aetrio</h2>
+      <p className="mb-4">
+        Aetrio Technology Solutions is a forward-thinking IT partner enabling businesses to transform through
+        technology innovation. We focus on delivering enterprise-grade solutions with agility and precision.
+      </p>
+      <img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34" alt="Teamwork" className="rounded shadow-md w-full max-w-2xl mx-auto" />
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section>
+      <h2 className="text-2xl font-semibold mb-4">Contact Us</h2>
+      <p>Email: <a href="mailto:info@aetrioco.com" className="text-blue-600">info@aetrioco.com</a></p>
+    </section>
+  );
+}
+
+export default App;
